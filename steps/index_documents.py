@@ -1,7 +1,7 @@
 """Step 4 : Indexation dans ChromaDB."""
 
 import logging
-from typing import Dict, List
+from typing import Any, Dict, List
 
 import chromadb
 from zenml import log_artifact_metadata, step
@@ -34,7 +34,7 @@ def index_documents(
     ids = [c["chunk_id"] for c in chunks_with_embeddings]
     docs = [c["content"] for c in chunks_with_embeddings]
     embs = [c["embedding"] for c in chunks_with_embeddings]
-    metas = [{"source": c["source"]} for c in chunks_with_embeddings]
+    metas: Any = [{"source": c["source"]} for c in chunks_with_embeddings]
 
     for i in range(0, len(ids), BATCH_SIZE):
         end = min(i + BATCH_SIZE, len(ids))

@@ -32,6 +32,9 @@ def dense_retrieve(
         include=["documents", "metadatas", "distances"],
     )
     output = []
+    assert results["documents"] is not None
+    assert results["metadatas"] is not None
+    assert results["distances"] is not None
     for doc, meta, dist in zip(
         results["documents"][0],
         results["metadatas"][0],
@@ -65,6 +68,8 @@ def hybrid_retrieve(
     all_data = collection.get(include=["documents", "metadatas"])
     all_docs = all_data["documents"]
     all_metas = all_data["metadatas"]
+    assert all_docs is not None
+    assert all_metas is not None
     tokenized_corpus = [doc.lower().split() for doc in all_docs]
     bm25 = BM25Okapi(tokenized_corpus)
     bm25_scores = bm25.get_scores(query.lower().split())
@@ -84,6 +89,8 @@ def hybrid_retrieve(
         }
         scores[key]["score"] += bm25_weight / (rank + 1)
 
+    assert dense_results["documents"] is not None
+    assert dense_results["metadatas"] is not None
     for rank, (doc, meta) in enumerate(
         zip(dense_results["documents"][0], dense_results["metadatas"][0])
     ):

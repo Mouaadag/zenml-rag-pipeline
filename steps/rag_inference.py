@@ -39,7 +39,7 @@ def _call_llm(question: str, context: str) -> str:
         temperature=LLM_TEMPERATURE,
         max_tokens=LLM_MAX_TOKENS,
     )
-    return response.choices[0].message.content
+    return response.choices[0].message.content or ""
 
 
 @step

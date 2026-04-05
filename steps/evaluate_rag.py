@@ -1,7 +1,7 @@
 """Step 6 : Évaluation automatique du RAG avec RAGAS."""
 
 import logging
-from typing import Annotated, Dict, List
+from typing import Annotated, Any, Dict, List, cast
 
 from zenml import log_artifact_metadata, step
 
@@ -53,7 +53,7 @@ def _call_llm(question: str, context: str) -> str:
                 temperature=LLM_TEMPERATURE,
                 max_tokens=LLM_MAX_TOKENS,
             )
-            return response.choices[0].message.content
+            return response.choices[0].message.content or ""
         except Exception as e:
             logger.warning(
                 f"Erreur API Groq dans _call_llm: {e}. Retry dans 15 secondes..."
@@ -70,7 +70,7 @@ def evaluate_rag(
     persist_dir: str = CHROMA_PERSIST_DIR,
     eval_questions: List[str] = DEFAULT_EVAL_QUESTIONS,
     top_k: int = DEFAULT_TOP_K,
-) -> Annotated[Dict[str, object], "evaluation_results"]:
+) -> Annotated[Dict[str, Any], "evaluation_results"]:
     """Évalue le RAG avec Faithfulness, ResponseRelevancy, ContextPrecision."""
     from datasets import Dataset
     from langchain_huggingface import HuggingFaceEmbeddings
@@ -150,7 +150,7 @@ def evaluate_rag(
         temperature=0,
         max_retries=10,
     )
-    ragas_llm = LangchainLLMWrapper(chat_model)
+    ragas_llm = LangchainLLMWrapper(cast(Any, chat_model))
 
     ragas_emb = LangchainEmbeddingsWrapper(
         HuggingFaceEmbeddings(

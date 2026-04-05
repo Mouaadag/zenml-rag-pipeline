@@ -200,4 +200,5 @@ class TestIndexDocuments:
             client = chromadb.PersistentClient(path=tmpdir)
             col = client.get_collection("test_meta")
             data = col.get(include=["metadatas"])
+            assert data["metadatas"] is not None
             assert data["metadatas"][0]["source"] == "my.pdf"

@@ -42,7 +42,7 @@ def load_pdfs(
         filename = os.path.basename(pdf_path)
         try:
             doc = fitz.open(pdf_path)
-            pages = [page.get_text() for page in doc]
+            pages = [str(page.get_text()) for page in doc]
             text = "\n".join(pages)
             num_pages = len(doc)
             doc.close()
